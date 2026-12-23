@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cinematic cyberpunk neon developer portfolio with rich CSS & Canvas animations.">
+  <title>Vanna Rithz — Cyberpunk Developer Portfolio</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800;1,900&family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Neon CSS -->
+  <link rel="stylesheet" href="neon.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neonPink: '#ff007f',
+            neonCyan: '#00f3ff',
+            neonPurple: '#a855f7',
+            cyberDark: '#08070d',
+            cyberPanel: '#110e1b',
+            cyberBorder: '#292138'
+          },
+          fontFamily: {
+            barlow: ['Barlow Condensed', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+            mono: ['Fira Code', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .nav-link {
+      position: relative;
+      color: #e2e8f0;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #ff007f;
+      text-shadow: 0 0 8px #ff007f, 0 0 16px rgba(255, 0, 127, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #ff007f;
+      box-shadow: 0 0 8px #ff007f;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+  </style>
+
+  
+</head>
+
+<body class="relative min-h-screen text-slate-200 antialiased selection:bg-neonPink selection:text-white">
+
+  <!-- Particle & Grid Background Canvas -->
+  <canvas id="cyber-canvas"></canvas>
+  
+  <!-- Subtle Ambient Glow Orbs -->
+  <div class="ambient-pink" aria-hidden="true"></div>
+  <div class="ambient-cyan" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-cyberDark/80 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between" aria-label="Main navigation">
+      
+      <!-- Brand Logo -->
+      <a class="text-2xl font-black tracking-wider text-white font-barlow group" href="#home" aria-label="Your Name home">
+        Vanna<span class="text-neonPink group-hover:text-neonCyan transition-colors duration-300">RITHZ</span><i class="text-xs align-super text-neonCyan font-normal ml-0.5">®</i>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="hidden md:flex items-center space-x-8 font-barlow font-semibold text-lg tracking-widest uppercase">
+        <li><a class="nav-link py-1" href="#home">Home</a></li>
+        <li><a class="nav-link py-1" href="#about">Profile</a></li>
+        <li><a class="nav-link py-1" href="#skills">Abilities</a></li>
+        <li><a class="nav-link py-1" href="#projects">Missions</a></li>
+        <li>
+          <a class="button-pink px-5 py-2 rounded-sm text-base flex items-center gap-2" href="#contact">
+            CONTACT <span class="text-xs transition-transform duration-300 group-hover:translate-x-1">↗</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="menu-toggle" class="md:hidden text-2xl text-white focus:outline-none p-2" aria-label="Open navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" id="menu-icon"></i>
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="mobile-nav md:hidden bg-cyberPanel/95 border-b border-white/10 px-6 py-4">
+      <ul class="flex flex-col space-y-4 font-barlow font-semibold text-xl tracking-wider uppercase">
+        <li><a class="mobile-link block hover:text-neonPink py-1" href="#home">Home</a></li>
+        <li><a class="mobile-link block hover:text-neonPink py-1" href="#about">Profile</a></li>
+        <li><a class="mobile-link block hover:text-neonPink py-1" href="#skills">Abilities</a></li>
+        <li><a class="mobile-link block hover:text-neonPink py-1" href="#projects">Missions</a></li>
+        <li><a class="mobile-link inline-block button-pink px-5 py-2 rounded-sm mt-2" href="#contact">CONTACT ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- HERO SECTION -->
+    <section class="min-h-screen relative flex items-center justify-center pt-24 pb-16 overflow-hidden" id="home">
+      
+      <!-- Authentic Neon City Background Layer -->
+      <div class="hero-city-bg" aria-hidden="true"></div>
+      <div class="hero-overlay-dark" aria-hidden="true"></div>
+
+      <!-- Side Decorative Text & Coordinates -->
+      <div class="hidden lg:block absolute left-8 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 vertical-stamp tracking-widest uppercase opacity-80 z-20">
+        NIGHT CITY &nbsp;/&nbsp; NEW STORIES &nbsp;•&nbsp; SECTOR 07
+      </div>
+
+      <div class="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 flex-col items-center gap-6 text-xs font-mono text-slate-300 z-20">
+        <span>26° 07' N</span>
+        <div class="w-px h-16 bg-gradient-to-b from-neonPink to-transparent"></div>
+        <span class="text-neonCyan uppercase tracking-widest rotate-90 my-4">NEON DISTRICT</span>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-20">
+        <div class="max-w-4xl reveal active">
+          
+          <!-- Eyebrow Header -->
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-px bg-neonPink"></span>
+            <p class="text-xs sm:text-sm font-mono tracking-widest text-neonPink uppercase">
+              WELCOME TO MY WORLD
+            </p>
+            <span class="w-8 h-px bg-neonPink"></span>
+          </div>
+
+          <p class="text-xs sm:text-sm font-mono text-slate-300 tracking-widest mb-2 uppercase">
+            DIGITAL CREATOR / PLAYER 001
+          </p>
+
+          <!-- MAIN HERO ANIMATED HEADING -->
+          <h1 class="text-6xl sm:text-8xl md:text-9xl font-black font-barlow tracking-tight mb-2 leading-none select-none">
+            <span class="hero-title-the block">THE</span>
+            <span class="outline-text glitch-text text-6xl sm:text-8xl md:text-9xl" data-text="DEVELOPER">DEVELOPER</span><span class="hero-period text-6xl sm:text-8xl md:text-9xl">.</span>
+          </h1>
+
+          <h2 class="text-xl sm:text-2xl font-mono text-slate-200 font-bold mb-4 tracking-wider">
+            [ <span class="text-neonCyan">VANNA RITHZ</span> ]
+          </h2>
+
+          <p class="text-sm sm:text-base font-barlow text-slate-400 font-bold tracking-widest mb-6 uppercase flex flex-wrap gap-2 items-center">
+            <span>WEB DEVELOPER</span> <b class="text-neonPink">•</b>
+            <span>CREATIVE THINKER</span> <b class="text-neonPink">•</b>
+            <span>FUTURE BUILDER</span>
+          </p>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl font-light mb-8 leading-relaxed">
+            I turn ideas into digital experiences — one line of code, one bold idea, and one new mission at a time.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap gap-4 items-center">
+            <a class="button-pink px-8 py-4 rounded-sm text-lg font-bold flex items-center gap-3 group" href="#about">
+              EXPLORE MY WORLD <span class="transition-transform duration-300 group-hover:translate-y-1">↘</span>
+            </a>
+            <a class="button-ghost px-8 py-4 rounded-sm text-lg font-bold flex items-center gap-3 group" href="#projects">
+              VIEW MISSIONS <span class="transition-transform duration-300 group-hover:translate-x-1">↗</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Scroll Cue Indicator -->
+        <div class="mt-20 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs font-mono text-slate-400 gap-4">
+          <a class="flex items-center gap-3 hover:text-neonPink transition-colors group" href="#about">
+            <span class="w-4 h-7 border border-slate-500 rounded-full flex justify-center p-1 group-hover:border-neonPink">
+              <span class="w-1 h-1 bg-neonPink rounded-full animate-bounce"></span>
+            </span>
+            SCROLL TO EXPLORE
+          </a>
+          <span class="tracking-widest text-slate-500">PORTFOLIO / 2026 — INDEPENDENT BUILD</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: PROFILE / ABOUT -->
+    <section class="py-24 relative border-t border-white/5" id="about">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-16 reveal">
+          <div>
+            <p class="text-xs font-mono text-neonPink tracking-widest uppercase mb-1">
+              <span class="text-neonCyan font-bold mr-2">01</span> CHARACTER SELECT
+            </p>
+            <h2 class="text-4xl sm:text-5xl font-black font-barlow tracking-wide uppercase text-white">
+              NOT HERE TO <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonPink via-neonPurple to-neonCyan">PLAY SMALL.</span>
+            </h2>
+          </div>
+          <span class="text-xs font-mono text-slate-500 tracking-widest mt-2 sm:mt-0 uppercase">PLAYER PROFILE / ABOUT ME</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Avatar / Visual Box -->
+          <div class="lg:col-span-5 reveal">
+            <div class="cyber-card p-3 rounded-lg group relative overflow-hidden">
+              <div class="relative aspect-square rounded overflow-hidden">
+                <img src="https://lh3.google.com/u/0/d/1P79djEEf3CsSz_Ul_rUTm3EM7burYpcG=w1920-h911-iv1?auditContext=forDisplay" 
+                     alt="Developer Portrait" 
+                     class="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-cyberDark via-transparent to-transparent opacity-80"></div>
+                
+                <!-- Online Badge -->
+                <div class="absolute bottom-4 left-4 bg-cyberDark/90 backdrop-blur-md px-3 py-1.5 rounded border border-neonPink/40 text-xs font-mono text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                  PLAYER 001 <i class="text-emerald-400 not-italic font-bold">● ONLINE</i>
+                </div>
+              </div>
+              <div class="mt-3 flex justify-between items-center text-xs font-mono text-slate-400 px-1">
+                <span>FIG. 01 — THE CREATOR</span>
+                <span class="text-neonCyan">SYS.READY</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Info & Bio -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <p class="text-xs font-mono text-neonCyan tracking-widest uppercase">A LITTLE BACKSTORY</p>
+            <h3 class="text-2xl sm:text-3xl font-bold font-barlow text-white">
+              Hey, I'm <span class="text-neonPink">[Vanna Rithz]</span> — an aspiring developer with a curious mind and a love for creative technology.
+            </h3>
+            
+            <p class="text-slate-300 font-light leading-relaxed">
+              I'm learning how to build engaging websites and useful digital tools. I enjoy experimenting with design, exploring code, and turning new ideas into projects I can share with the world.
+            </p>
+            <p class="text-slate-300 font-light leading-relaxed">
+              My mission is simple: keep learning, make meaningful things, and get better with every build.
+            </p>
+
+            <!-- Tags -->
+            <div class="flex flex-wrap gap-3 pt-2 font-mono text-xs text-neonCyan">
+              <span class="px-3 py-1 bg-neonCyan/10 border border-neonCyan/30 rounded">✦ CREATIVE</span>
+              <span class="px-3 py-1 bg-neonPink/10 border border-neonPink/30 rounded text-neonPink">⌘ CODE-DRIVEN</span>
+              <span class="px-3 py-1 bg-neonPurple/10 border border-neonPurple/30 rounded text-neonPurple">↗ ALWAYS LEARNING</span>
+            </div>
+
+            <!-- Stats Counters -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 font-barlow">
+              <div class="cyber-card p-4 rounded text-center">
+                <strong class="stat-number text-4xl sm:text-5xl font-black text-neonPink block" data-target="3">0</strong>
+                <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">DEMO MISSIONS</span>
+              </div>
+              <div class="cyber-card p-4 rounded text-center">
+                <strong class="stat-number text-4xl sm:text-5xl font-black text-neonCyan block" data-target="5">0</strong>
+                <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">SKILLS IN PROGRESS</span>
+              </div>
+              <div class="cyber-card p-4 rounded text-center">
+                <strong class="stat-number text-4xl sm:text-5xl font-black text-neonPurple block" data-target="1">0</strong>
+                <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">YEARS LEARNING</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ABILITIES / SKILLS -->
+    <section class="py-24 relative border-t border-white/5 bg-cyberPanel/40" id="skills">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-16 reveal">
+          <div>
+            <p class="text-xs font-mono text-neonPink tracking-widest uppercase mb-1">
+              <span class="text-neonCyan font-bold mr-2">02</span> PLAYER ABILITIES
+            </p>
+            <h2 class="text-4xl sm:text-5xl font-black font-barlow tracking-wide uppercase text-white">
+              UPGRADE <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonCyan to-neonPink">YOURSELF.</span>
+            </h2>
+          </div>
+          <span class="text-xs font-mono text-slate-500 tracking-widest mt-2 sm:mt-0 uppercase">SKILL TREE / TRAINING LOG</span>
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- HTML5 -->
+          <article class="cyber-card p-6 rounded-lg reveal">
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-3xl font-black font-barlow text-neonPink"><i class="fa-brands fa-html5"></i></span>
+              <span class="text-xs font-mono text-slate-500">SKL_01</span>
+            </div>
+            <h3 class="text-2xl font-bold font-barlow text-white mb-2">HTML5</h3>
+            <p class="text-sm text-slate-400 mb-6 font-light">Building strong, semantic foundations for the web.</p>
+            <div class="ability-meter-bg h-2 mb-3">
+              <div class="ability-meter-fill" data-level="85%"></div>
+            </div>
+            <div class="flex justify-between text-xs font-mono text-slate-400">
+              <span>STRUCTURE</span>
+              <b class="text-neonPink">ADVANCED</b>
+            </div>
+          </article>
+
+          <!-- CSS3 -->
+          <article class="cyber-card p-6 rounded-lg reveal">
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-3xl font-black font-barlow text-neonCyan"><i class="fa-brands fa-css3-alt"></i></span>
+              <span class="text-xs font-mono text-slate-500">SKL_02</span>
+            </div>
+            <h3 class="text-2xl font-bold font-barlow text-white mb-2">CSS3 / Tailwind</h3>
+            <p class="text-sm text-slate-400 mb-6 font-light">Layouts, visual systems, and responsive experiences.</p>
+            <div class="ability-meter-bg h-2 mb-3">
+              <div class="ability-meter-fill" data-level="75%"></div>
+            </div>
+            <div class="flex justify-between text-xs font-mono text-slate-400">
+              <span>VISUALS</span>
+              <b class="text-neonCyan">INTERMEDIATE</b>
+            </div>
+          </article>
+
+          <!-- JavaScript -->
+          <article class="cyber-card p-6 rounded-lg reveal">
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-3xl font-black font-barlow text-amber-400"><i class="fa-brands fa-js"></i></span>
+              <span class="text-xs font-mono text-slate-500">SKL_03</span>
+            </div>
+            <h3 class="text-2xl font-bold font-barlow text-white mb-2">JavaScript</h3>
+            <p class="text-sm text-slate-400 mb-6 font-light">Making interfaces interactive and dynamic.</p>
+            <div class="ability-meter-bg h-2 mb-3">
+              <div class="ability-meter-fill" data-level="60%"></div>
+            </div>
+            <div class="flex justify-between text-xs font-mono text-slate-400">
+              <span>INTERACTION</span>
+              <b class="text-amber-400">IN TRAINING</b>
+            </div>
+          </article>
+
+          <!-- C++ -->
+          <article class="cyber-card p-6 rounded-lg reveal">
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-2xl font-bold font-mono text-neonPurple">C++</span>
+              <span class="text-xs font-mono text-slate-500">SKL_04</span>
+            </div>
+            <h3 class="text-2xl font-bold font-barlow text-white mb-2">C++</h3>
+            <p class="text-sm text-slate-400 mb-6 font-light">Practicing logic, fundamentals, and problem solving.</p>
+            <div class="ability-meter-bg h-2 mb-3">
+              <div class="ability-meter-fill" data-level="50%"></div>
+            </div>
+            <div class="flex justify-between text-xs font-mono text-slate-400">
+              <span>LOGIC</span>
+              <b class="text-neonPurple">BASICS</b>
+            </div>
+          </article>
+
+          <!-- Java -->
+          <article class="cyber-card p-6 rounded-lg reveal">
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-3xl font-black font-barlow text-red-400"><i class="fa-brands fa-java"></i></span>
+              <span class="text-xs font-mono text-slate-500">SKL_05</span>
+            </div>
+            <h3 class="text-2xl font-bold font-barlow text-white mb-2">Java</h3>
+            <p class="text-sm text-slate-400 mb-6 font-light">Exploring object-oriented programming concepts.</p>
+            <div class="ability-meter-bg h-2 mb-3">
+              <div class="ability-meter-fill" data-level="40%"></div>
+            </div>
+            <div class="flex justify-between text-xs font-mono text-slate-400">
+              <span>PROGRAMMING</span>
+              <b class="text-red-400">BASICS</b>
+            </div>
+          </article>
+
+          <!-- Quote Card -->
+          <div class="cyber-card p-6 rounded-lg flex flex-col justify-between border-dashed border-neonPink/40 reveal">
+            <span class="text-4xl text-neonPink font-serif">“</span>
+            <div>
+              <p class="text-2xl font-black font-barlow text-white tracking-wider">LEVEL UP EVERY DAY.</p>
+              <small class="text-xs font-mono text-slate-400 block mt-2">NO SHORTCUTS. JUST PRACTICE.</small>
+            </div>
+            <span class="text-xs font-mono text-neonCyan mt-4">SYS_QUOTE_09</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: MISSIONS / PROJECTS -->
+    <section class="py-24 relative border-t border-white/5" id="projects">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-16 reveal">
+          <div>
+            <p class="text-xs font-mono text-neonPink tracking-widest uppercase mb-1">
+              <span class="text-neonCyan font-bold mr-2">03</span> MISSION SELECT
+            </p>
+            <h2 class="text-4xl sm:text-5xl font-black font-barlow tracking-wide uppercase text-white">
+              CHOOSE YOUR <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonPink to-neonCyan">MISSION.</span>
+            </h2>
+          </div>
+          <span class="text-xs font-mono text-slate-500 tracking-widest mt-2 sm:mt-0 uppercase">AVAILABLE OPERATIONS / PROJECTS</span>
+        </div>
+
+        <!-- Missions Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+          <!-- Mission 1 -->
+          <article class="cyber-card rounded-lg overflow-hidden flex flex-col reveal">
+            <div class="h-48 bg-gradient-to-br from-purple-900/40 to-cyberDark relative p-4 flex flex-col justify-between border-b border-white/10 group">
+              <span class="text-xs font-mono text-neonPink">MISSION 01</span>
+              <div class="text-center group-hover:scale-105 transition-transform duration-500">
+                <span class="text-3xl font-black font-barlow tracking-widest text-white">YOUR WORLD<span class="text-neonPink">.</span></span>
+              </div>
+              <span class="text-xs font-mono text-slate-400">IDENTITY / WEB</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <span class="text-xs font-mono text-neonCyan block mb-1">01 — PERSONAL BRAND</span>
+                <h3 class="text-2xl font-bold font-barlow text-white">Portfolio: New World</h3>
+                <p class="text-sm text-slate-300 font-light mt-2">A personal website to introduce a developer, showcase skills, and share creative work.</p>
+              </div>
+              <div>
+                <div class="flex gap-2 font-mono text-xs text-slate-400 mb-6">
+                  <span class="px-2 py-0.5 bg-white/5 rounded">HTML</span>
+                  <span class="px-2 py-0.5 bg-white/5 rounded">CSS</span>
+                  <span class="px-2 py-0.5 bg-white/5 rounded">JS</span>
+                </div>
+                <div class="flex justify-between items-center pt-4 border-t border-white/10 font-barlow text-sm font-bold">
+                  <a href="#contact" class="text-neonPink hover:text-white transition-colors">PLAY DEMO ↗</a>
+                  <a href="https://github.com" target="_blank" rel="noreferrer" class="text-slate-400 hover:text-white transition-colors">VIEW SOURCE ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mission 2 -->
+          <article class="cyber-card rounded-lg overflow-hidden flex flex-col reveal">
+            <div class="h-48 bg-gradient-to-br from-pink-950/40 to-cyberDark relative p-4 flex flex-col justify-between border-b border-white/10 group">
+              <span class="text-xs font-mono text-neonPink">MISSION 02</span>
+              <div class="text-center group-hover:scale-105 transition-transform duration-500">
+                <span class="text-3xl font-black font-barlow tracking-widest text-white">AFTER <i class="text-neonCyan font-serif">HOURS</i></span>
+              </div>
+              <span class="text-xs font-mono text-slate-400">CAMPAIGN / DESIGN</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <span class="text-xs font-mono text-neonCyan block mb-1">02 — FRONT-END DESIGN</span>
+                <h3 class="text-2xl font-bold font-barlow text-white">After Hours Landing</h3>
+                <p class="text-sm text-slate-300 font-light mt-2">A bold landing page concept with strong typography, vivid color, and responsive layout.</p>
+              </div>
+              <div>
+                <div class="flex gap-2 font-mono text-xs text-slate-400 mb-6">
+                  <span class="px-2 py-0.5 bg-white/5 rounded">HTML</span>
+                  <span class="px-2 py-0.5 bg-white/5 rounded">CSS</span>
+                  <span class="px-2 py-0.5 bg-white/5 rounded">UI DESIGN</span>
+                </div>
+                <div class="flex justify-between items-center pt-4 border-t border-white/10 font-barlow text-sm font-bold">
+                  <a href="#contact" class="text-neonPink hover:text-white transition-colors">PLAY DEMO ↗</a>
+                  <a href="https://github.com" target="_blank" rel="noreferrer" class="text-slate-400 hover:text-white transition-colors">VIEW SOURCE ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mission 3 -->
+          <article class="cyber-card rounded-lg overflow-hidden flex flex-col reveal">
+            <div class="h-48 bg-gradient-to-br from-cyan-950/40 to-cyberDark relative p-4 flex flex-col justify-between border-b border-white/10 group">
+              <span class="text-xs font-mono text-neonPink">MISSION 03</span>
+              <div class="text-left font-mono text-xs text-slate-300 space-y-1 bg-cyberDark/60 p-2 rounded border border-white/5">
+                <div class="text-neonCyan font-bold">DAILY OBJECTIVES</div>
+                <div>✓ Learn HTML</div>
+                <div>✓ Practice CSS</div>
+              </div>
+              <span class="text-xs font-mono text-slate-400">PRODUCTIVITY / APP</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <span class="text-xs font-mono text-neonCyan block mb-1">03 — JAVASCRIPT PRACTICE</span>
+                <h3 class="text-2xl font-bold font-barlow text-white">Daily Objectives</h3>
+                <p class="text-sm text-slate-300 font-light mt-2">A task-list concept for tracking learning goals and organizing a daily routine.</p>
+              </div>
+              <div>
+                <div class="flex gap-2 font-mono text-xs text-slate-400 mb-6">
+                  <span class="px-2 py-0.5 bg-white/5 rounded">HTML</span>
+                  <span class="px-2 py-0.5 bg-white/5 rounded">CSS</span>
+                  <span class="px-2 py-0.5 bg-white/5 rounded">JS</span>
+                </div>
+                <div class="flex justify-between items-center pt-4 border-t border-white/10 font-barlow text-sm font-bold">
+                  <a href="#contact" class="text-neonPink hover:text-white transition-colors">PLAY DEMO ↗</a>
+                  <a href="https://github.com" target="_blank" rel="noreferrer" class="text-slate-400 hover:text-white transition-colors">VIEW SOURCE ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="mt-12 text-center font-mono text-xs text-slate-500 reveal">
+          MORE MISSIONS COMING SOON <span class="text-neonPink animate-pulse">● ● ●</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: CONTACT -->
+    <section class="py-24 relative border-t border-white/5 bg-cyberPanel/30" id="contact">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-16 reveal">
+          <div>
+            <p class="text-xs font-mono text-neonPink tracking-widest uppercase mb-1">
+              <span class="text-neonCyan font-bold mr-2">04</span> START A MISSION
+            </p>
+            <h2 class="text-4xl sm:text-5xl font-black font-barlow tracking-wide uppercase text-white">
+              LET'S MAKE <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonPink via-neonPurple to-neonCyan">SOMETHING ICONIC.</span>
+            </h2>
+          </div>
+          <span class="text-xs font-mono text-slate-500 tracking-widest mt-2 sm:mt-0 uppercase">COMMS CHANNEL / CONTACT</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          <!-- Contact Info Side -->
+          <div class="lg:col-span-5 space-y-8 reveal">
+            <p class="text-xs font-mono text-neonCyan tracking-widest uppercase">YOUR NEXT MOVE STARTS HERE</p>
+            <p class="text-slate-300 font-light leading-relaxed">
+              Have an idea, want to collaborate, or just want to talk about tech? Send a message and let's connect.
+            </p>
+
+            <div class="space-y-4 font-mono text-sm">
+              <div class="border-l-2 border-neonPink pl-4 py-1">
+                <span class="text-xs text-slate-500 block uppercase">EMAIL TRANSMISSION</span>
+                <a href="mailto:hello@example.com" class="text-white hover:text-neonPink transition-colors text-base font-bold">Khonsovannarith08@gmail.com ↗</a>
+              </div>
+              <div class="border-l-2 border-neonCyan pl-4 py-1">
+                <span class="text-xs text-slate-500 block uppercase">BASE OF OPERATIONS</span>
+                <strong class="text-white font-bold">Cambodia</strong>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="pt-4 flex flex-wrap gap-4 font-mono text-xs">
+              <a href="https://github.com/khornsovannarith679-cloud" target="_blank" rel="noreferrer" class="px-4 py-2 border border-white/10 rounded hover:border-neonPink hover:text-neonPink transition-colors">GITHUB ↗</a>
+              <a href="https://web.facebook.com/rith.august05/" target="_blank" rel="noreferrer" class="px-4 py-2 border border-white/10 rounded hover:border-neonCyan hover:text-neonCyan transition-colors">FACEBOOK ↗</a>
+              <a href="https://www.linkedin.com/in/khon-sovannarith-60298b447/" target="_blank" rel="noreferrer" class="px-4 py-2 border border-white/10 rounded hover:border-neonPurple hover:text-neonPurple transition-colors">LINKEDIN ↗</a>
+               <a href="https://t.me/khornsovannarith" target="_blank" rel="noreferrer" class="px-4 py-2 border border-white/10 rounded hover:border-neonPink hover:text-neonPink transition-colors">TIK TOK ↗</a>
+              <a href="https://t.me/khornsovannarith" target="_blank" rel="noreferrer" class="px-4 py-2 border border-white/10 rounded hover:border-neonPink hover:text-neonPink transition-colors">TELEGRAM ↗</a>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-7 reveal">
+            <form id="contact-form" class="cyber-card p-6 sm:p-8 rounded-lg space-y-6">
+              
+              <div class="flex justify-between items-center text-xs font-mono pb-4 border-b border-white/10">
+                <span class="text-slate-400">INCOMING TRANSMISSION</span>
+                <span class="text-emerald-400 flex items-center gap-1.5"><i class="fa-solid fa-lock text-xs"></i> SECURE FORM</span>
+              </div>
+
+              <div>
+                <label for="name" class="block text-xs font-mono text-slate-300 uppercase mb-2">YOUR NAME</label>
+                <input id="name" name="name" type="text" placeholder="Enter your name" required
+                  class="w-full bg-cyberDark/80 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-neonPink focus:ring-1 focus:ring-neonPink transition-all font-mono text-sm">
+              </div>
+
+              <div>
+                <label for="email" class="block text-xs font-mono text-slate-300 uppercase mb-2">EMAIL ADDRESS</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required
+                  class="w-full bg-cyberDark/80 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-neonPink focus:ring-1 focus:ring-neonPink transition-all font-mono text-sm">
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-mono text-slate-300 uppercase mb-2">YOUR MESSAGE</label>
+                <textarea id="message" name="message" rows="4" placeholder="What's the mission?" required
+                  class="w-full bg-cyberDark/80 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-neonPink focus:ring-1 focus:ring-neonPink transition-all font-mono text-sm"></textarea>
+              </div>
+
+              <button type="submit" class="button-pink w-full py-4 rounded font-bold text-lg flex items-center justify-center gap-2 group">
+                SEND MESSAGE <span class="transition-transform duration-300 group-hover:translate-x-1">↗</span>
+              </button>
+
+              <div id="form-status-msg" class="hidden p-3 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono text-center">
+                ✓ TRANSMISSION SENT SUCCESSFULLY! I'll respond soon.
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-cyberDark py-12 relative z-10 text-xs font-mono text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+      <a class="text-xl font-black text-white font-barlow" href="#home">
+        Vanna<span class="text-neonPink">Rithz</span><i class="text-xs text-neonCyan font-normal ml-0.5">®</i>
+      </a>
+      <p class="text-slate-400">✦ MISSION COMPLETE — FOR NOW.</p>
+      <a href="#home" class="hover:text-neonPink transition-colors">BACK TO TOP ↑</a>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between text-slate-600 gap-2">
+      <span>© <span id="year">2026</span> Khon sovannarith. ALL RIGHTS RESERVED.</span>
+      <span>INDEPENDENT CREATIVE PORTFOLIO / V1.0</span>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE JS ENGINE -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // Set dynamic year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      /* 1. Mobile Menu Toggle */
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', isOpen);
+        menuIcon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+      });
+
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          menuIcon.className = 'fa-solid fa-bars';
+        });
+      });
+
+      /* 2. Particle Canvas Animation */
+      const canvas = document.getElementById('cyber-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      class Particle {
+        constructor() {
+          this.reset();
+        }
+
+        reset() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.size = Math.random() * 2 + 0.5;
+          this.speedY = (Math.random() - 0.5) * 0.4;
+          this.speedX = (Math.random() - 0.5) * 0.4;
+          this.color = Math.random() > 0.5 ? '#ff007f' : '#00f3ff';
+          this.alpha = Math.random() * 0.5 + 0.1;
+        }
+
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+
+          if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+            this.reset();
+          }
+        }
+
+        draw() {
+          ctx.save();
+          ctx.globalAlpha = this.alpha;
+          ctx.fillStyle = this.color;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = this.color;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      for (let i = 0; i < 45; i++) {
+        particles.push(new Particle());
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animateParticles);
+      }
+      animateParticles();
+
+      /* 3. Scroll Reveal & Intersection Observers */
+      const reveals = document.querySelectorAll('.reveal');
+
+      const observerOptions = {
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px"
+      };
+
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+
+            // Trigger Skill Bar Animations inside revealed element
+            const meters = entry.target.querySelectorAll('.ability-meter-fill');
+            meters.forEach(meter => {
+              const level = meter.getAttribute('data-level');
+              meter.style.width = level;
+            });
+
+            // Trigger Counter Animations inside revealed element
+            const counters = entry.target.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+              if (!counter.classList.contains('counted')) {
+                counter.classList.add('counted');
+                const target = parseInt(counter.getAttribute('data-target'), 10);
+                let count = 0;
+                const duration = 1200;
+                const stepTime = Math.abs(Math.floor(duration / (target || 1)));
+                
+                if (target === 0) {
+                  counter.textContent = '00';
+                  return;
+                }
+
+                const timer = setInterval(() => {
+                  count++;
+                  counter.textContent = count < 10 ? `0${count}` : count;
+                  if (count >= target) {
+                    clearInterval(timer);
+                  }
+                }, stepTime);
+              }
+            });
+
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      reveals.forEach(el => revealObserver.observe(el));
+
+      /* 4. Interactive Form Feedback Animation */
+      const contactForm = document.getElementById('contact-form');
+      const statusMsg = document.getElementById('form-status-msg');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `TRANSMITTING... <i class="fa-solid fa-spinner animate-spin"></i>`;
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+          statusMsg.classList.remove('hidden');
+          contactForm.reset();
+
+          setTimeout(() => {
+            statusMsg.classList.add('hidden');
+          }, 5000);
+        }, 1500);
+      });
+
+    });
+  </script>
+</body>
+</html>
